@@ -1,15 +1,21 @@
 import Header from './sections/Header';
-import MainContent from './sections/MainContent';
+import FeaturedProjects from './sections/FeaturedProjects';
+import Experience from './sections/Experience';
+import Skills from './sections/Skills';
 import Footer from './sections/Footer';
 
 function App() {
   return (
-    <div className="bg-background text-foreground w-full max-w-[600px] px-4 sm:w-150 sm:mx-auto sm:px-0 mx-auto">
-      <Header />
-      <main>
-        <MainContent />
-      </main>
-      <Footer />
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 sm:px-10">
+        <Header />
+        <main className="flex flex-1 flex-col gap-24 pt-16 pb-24">
+          <FeaturedProjects />
+          <Experience />
+          <Skills />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }

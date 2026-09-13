@@ -1,71 +1,75 @@
-import React from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from '../components/ui/popover';
-import { AtSign, Github, Linkedin, Twitter } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import ContactFormDialog from '../components/ContactFormDialog';
 
-const Footer: React.FC = () => {
+const SOCIALS = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/SADIQQ005',
+    Icon: Github,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/in/suleimanabubakarsadeeq',
+    Icon: Linkedin,
+  },
+  {
+    label: 'X',
+    href: 'https://x.com/shadik411',
+    Icon: Twitter,
+  },
+  {
+    label: 'Email',
+    href: 'mailto:abusadiqq005@gmail.com',
+    Icon: Mail,
+  },
+];
+
+function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="py-8">
-      <hr className="border-t border-gray-200 mb-6" />
-      <div className="flex justify-center space-x-6">
-        <Popover>
-          <PopoverTrigger asChild>
-            <button className="text-gray-600 hover:text-gray-900 underline underline-offset-4 transition-colors">
-              X
-            </button>
-          </PopoverTrigger>
-          <PopoverContent className="w-60">
-            <div className="flex flex-col items-center space-y-2">
-              <Twitter className="h-8 w-8 text-blue-500" />
-              <p className="text-sm font-medium">@shadik411</p>
-            </div>
-          </PopoverContent>
-        </Popover>
+    <footer className="border-t border-border py-10">
+      <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-2xl font-bold tracking-tight text-balance">
+            Let's build something with integrity.
+          </p>
+          <p className="mt-2 max-w-md text-sm text-muted-foreground">
+            Senior frontend roles and thoughtful engagements — currently based
+            in Nigeria but contracted across time zones.
+          </p>
+        </div>
 
-        <Popover>
-          <PopoverTrigger asChild>
-            <button className="text-gray-600 hover:text-gray-900 underline underline-offset-4 transition-colors">
-              LinkedIn
-            </button>
-          </PopoverTrigger>
-          <PopoverContent className="w-60">
-            <div className="flex flex-col items-center space-y-2">
-              <Linkedin className="h-8 w-8 text-blue-700" />
-              <p className="text-sm font-medium">linkedin.com/in/suleimanabubakarsadeeq</p>
-            </div>
-          </PopoverContent>
-        </Popover>
+        <div className="flex items-center gap-3">
+          {SOCIALS.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+            >
+              <Icon className="h-4 w-4" />
+            </a>
+          ))}
+          <ContactFormDialog
+            trigger={
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90">
+                Contact
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            }
+          />
+        </div>
+      </div>
 
-        <Popover>
-          <PopoverTrigger asChild>
-            <button className="text-gray-600 hover:text-gray-900 underline underline-offset-4 transition-colors">
-              GitHub
-            </button>
-          </PopoverTrigger>
-          <PopoverContent className="w-60">
-            <div className="flex flex-col items-center space-y-2">
-              <Github className="h-8 w-8 text-gray-900" />
-              <p className="text-sm font-medium">https://github.com/SADIQQ005</p>
-            </div>
-          </PopoverContent>
-        </Popover>
-
-
-        <Popover>
-          <PopoverTrigger asChild>
-            <button className="text-gray-600 hover:text-gray-900 underline underline-offset-4 transition-colors">
-              Email
-            </button>
-          </PopoverTrigger>
-          <PopoverContent className="w-60">
-            <div className="flex flex-col items-center space-y-2">
-              <AtSign className="h-8 w-8 text-red-500" />
-              <p className="text-sm font-medium">abusadiqq005@gmail.com</p>
-            </div>
-          </PopoverContent>
-        </Popover>
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 font-mono text-xs text-muted-foreground">
+        <span>© {year} Abubakar Sadeeq.</span>
+        <span>Built with React + TypeScript + Tailwind.</span>
       </div>
     </footer>
   );
-};
+}
 
 export default Footer;
