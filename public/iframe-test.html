@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>RoutePay Payment Page Iframe Test</title>
+    <style>
+      :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 32px 16px; }
+      main { width: min(100%, 960px); margin: 0 auto; }
+      h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.25rem); }
+      p { color: #475569; }
+      form, section { margin-top: 20px; padding: 20px; border: 1px solid #cbd5e1; border-radius: 14px; background: white; }
+      label { display: block; margin-bottom: 8px; font-weight: 600; }
+      input[type="text"] { width: 100%; padding: 11px 12px; border: 1px solid #94a3b8; border-radius: 8px; font: inherit; }
+      .topup { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-weight: 400; }
+      button { padding: 11px 16px; border: 0; border-radius: 8px; color: white; background: #0f172a; font: inherit; font-weight: 600; cursor: pointer; }
+      iframe { display: block; width: 100%; height: min(78vh, 900px); min-height: 620px; border: 0; background: white; }
+      #status { font-size: .9rem; }
+      #error { color: #b91c1c; }
+      code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Payment page iframe test</h1>
+      <p>This page embeds the existing development checkout. It does not initialize or process a payment.</p>
+      <form id="checkout-form">
+        <label for="reference">Transaction reference</label>
+        <input id="reference" name="reference" type="text" minlength="8" maxlength="128" pattern="[A-Za-z0-9_-]{8,128}" required autocomplete="off" placeholder="Paste a reference from the existing backend flow" />
+        <label class="topup"><input id="topup" type="checkbox" /> Include legacy topup=true parameter</label>
+        <button type="submit">Load checkout</button>
+        <p id="error" role="alert"></p>
+      </form>
+      <section>
+        <p>Merchant test origin: <code id="origin"></code></p>
+        <p id="status" aria-live="polite">Enter a reference to begin.</p>
+        <iframe id="checkout-frame" title="RoutePay development checkout" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+      </section>
+      <p><small>The iframe load event alone does not confirm a successful HTTP response. Inspect the request to <code>paymentdev.routepay.com/pay/…</code> in DevTools for its status and response headers.</small></p>
+    </main>
+    <script>
+      const form = document.getElementById('checkout-form');
+      const referenceInput = document.getElementById('reference');
+      const topupInput = document.getElementById('topup');
+      const frame = document.getElementById('checkout-frame');
+      const status = document.getElementById('status');
+      const error = document.getElementById('error');
+      document.getElementById('origin').textContent = window.location.origin;
+      frame.addEventListener('load', () => {
+        status.textContent = 'The iframe document fired its load event. Check DevTools Network for the HTTP status.';
+      });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        error.textContent = '';
+        const reference = referenceInput.value.trim();
+        if (!/^[A-Za-z0-9_-]{8,128}$/.test(reference)) {
+          error.textContent = 'Enter a transaction reference containing 8–128 letters, numbers, underscores, or hyphens.';
+          return;
+        }
+        const checkout = new URL(encodeURIComponent(reference), 'https://paymentdev.routepay.com/pay/');
+        if (topupInput.checked) checkout.searchParams.set('topup', 'true');
+        status.textContent = 'Loading checkout…';
+        frame.hidden = false;
+        frame.src = checkout.href;
+      });
+    </script>
+  </body>
+</html>
